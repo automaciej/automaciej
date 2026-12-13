@@ -879,7 +879,8 @@ class TestUnreleasedAppleLink(unittest.TestCase):
 
     def test_cards_link_itunes_only_with_an_itunes_album_and_never_apple_music(self):
         releases = self.unreleased_with_apple()
-        self.assertTrue(releases, "no unreleased release has an Apple ID; retire this test or pick another case")
+        if not releases:
+            self.skipTest("no unreleased release has an Apple ID right now")
         for url in ("/music/", "/"):
             html = (SITE.root / url.lstrip("/") / "index.html").read_text(encoding="utf-8")
             for slug, has_itunes in releases:
@@ -1366,12 +1367,9 @@ class TestPrimaryRole(unittest.TestCase):
                 html = self.read(f"music/{slug}/index.html")
                 self.assertNotIn("release-button", html)
                 self.assertNotIn("music-playback-heading", html)
-        html = self.read("music/shes-a-rolling-stone/index.html")  # unreleased: the pre-save button
-        self.assertEqual(html.count('class="release-button"'), 1)
-        self.assertIn('class="release-button" href="https://distrokid.com/hyperfollow/zoehayter/shes-a-rolling-stone"', html)
-        self.assertIn(">Pre-save</span>", html)
-        self.assertIn(">Listen now</span>", html)  # the label CSS shows once the date passes
-        self.assertLess(html.index("release-button"), html.index("music-description"))
+        # No release is unreleased right now; the pre-save button needs one to be tested (it was
+        # covered by shes-a-rolling-stone until it came out on 2026-12-13).
+        self.assertNotIn("release-button", self.read("music/shes-a-rolling-stone/index.html"))
         for slug in RELEASE_SLUGS:  # "Listen on <service>" buttons exist only as per-track links
             with self.subTest(release=slug, what="no release-level listen buttons below"):
                 html = self.read(f"music/{slug}/index.html")
@@ -1577,8 +1575,8 @@ class TestMusicReleaseJsonLd(unittest.TestCase):
         self.assertIn("Riccardo Marenghi", [c["name"] for c in ext["contributor"]])
 
     def test_single_without_a_tracks_list_has_no_track_property(self):
-        # Loser gained a one-entry tracks list (Spotify track link); she's-a-rolling-stone has none.
-        rec = next(b for b in jsonld_blocks(SITE.pages["/music/shes-a-rolling-stone/"]) if b.get("@type") == "MusicRecording")
+        # Most singles gained a one-entry tracks list (Spotify track link); ourselves has none.
+        rec = next(b for b in jsonld_blocks(SITE.pages["/music/ourselves/"]) if b.get("@type") == "MusicRecording")
         self.assertNotIn("track", rec)
 
     def test_every_release_page_has_exactly_one_release_node(self):

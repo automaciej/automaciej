@@ -36,7 +36,18 @@ upc: '700088802038'
 isrc: QTAEZ2671100
 links:
   streaming: https://distrokid.com/hyperfollow/zoehayter/shes-a-rolling-stone
+  youtube: MAamDLq6JEs
+  spotify_album: 7D2Hme9Kb8mBbuLOhGTTFr
   apple_music_album: '6832384249'
+  itunes_album: '6832384249'
+  apple_music_track: '6832384250'
+  deezer: https://www.deezer.com/album/1141963961
+  amazon_music: https://music.amazon.com/albums/B0HQYNJH9C
+  qobuz: https://www.qobuz.com/us-en/album/shes-a-rolling-stone-zoe-hayter/z146riu429asu
+tracks:
+  - title: She's A Rolling Stone
+    links:
+      spotify_track: 38wgMrwdIgTMoG1ET3Mc01
 ---
 
-An original composition by Zoe Hayter and Maciej Bliziński. Pre-save it now; out December 13, 2026.
+An original composition by Zoe Hayter and Maciej Bliziński. Out now.
