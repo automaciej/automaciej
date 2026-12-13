@@ -11,4 +11,3 @@ venue = "Arthur's Blues & Jazz Club"
 venue_url = ""
 start_time = 2025-01-01T00:00:00  # date approximate
 tickets = ""
-significant = true
