@@ -48,7 +48,7 @@ links:
   spotify_album: 6WzZIe07dpa3fVop3SZuSh
   apple_music_album: '1821993018'
   itunes_album: '1821993018'
-  qobuz: https://www.qobuz.com/us-en/album/to-promenade-emily-jane/xu61e41zzkpsb
+  qobuz_album: xu61e41zzkpsb
 single: false
 ---
 

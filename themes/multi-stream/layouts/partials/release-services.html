@@ -13,10 +13,10 @@
 {{- $svc := partial "music-service-urls.html" (dict "links" $links "release_links" .release_links) -}}
 {{- /* The URL of each service this `links` map reaches, by service key. */ -}}
 {{- $urls := dict -}}
-{{- range $k := slice "spotify" "youtube_music" "apple_music" "itunes" "qobuz" -}}
+{{- range $k := slice "spotify" "youtube_music" "apple_music" "itunes" "qobuz" "tidal" "deezer" "amazon_music" -}}
   {{- with index $svc $k }}{{ $urls = merge $urls (dict $k .url) }}{{ end -}}
 {{- end -}}
-{{- range $k, $field := dict "amazon_music" "amazon_music" "tidal" "tidal" "deezer" "deezer" "bandcamp" "bandcamp_url" "soundcloud" "soundcloud_url" -}}
+{{- range $k, $field := dict "bandcamp" "bandcamp_url" "soundcloud" "soundcloud_url" -}}
   {{- with index $links $field }}{{ $urls = merge $urls (dict $k .) }}{{ end -}}
 {{- end -}}
 {{- with $links.youtube }}{{ $urls = merge $urls (dict "youtube" (printf "https://www.youtube.com/watch?v=%s" .)) }}{{ end -}}

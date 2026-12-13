@@ -43,8 +43,8 @@ links:
   apple_music_album: '1883483126'
   itunes_album: '1883483126'
   spotify_album: 4wMI0axnff3CH9aamKGoCy
-  deezer: https://www.deezer.com/album/935273531
-  qobuz: https://www.qobuz.com/us-en/album/song-for-you-and-bob-zoe-hayter/zo3tq843j59dl
+  deezer_album: '935273531'
+  qobuz_album: zo3tq843j59dl
 tracks:
   - title: Song For You And Bob
     links:

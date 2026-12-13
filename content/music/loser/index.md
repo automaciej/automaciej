@@ -41,11 +41,12 @@ links:
   apple_music_album: '6821245905'
   itunes_album: '6821245905'
   youtube_music_track: g0R5xOcTpVU
-  tidal: https://tidal.com/album/568567582/track/568567583
-  amazon_music: https://music.amazon.com/albums/B0HMJ9TW2J
-  deezer: https://www.deezer.com/album/1117753662
+  tidal_album: '568567582'
+  tidal_track: '568567583'
+  amazon_music_album: B0HMJ9TW2J
+  deezer_album: '1117753662'
   bandcamp_url: https://gaiamarenghi.bandcamp.com/track/loser
-  qobuz: https://www.qobuz.com/us-en/album/loser-gaia-marenghi-amp-maciej-blizinski/vbc5qqf13o597
+  qobuz_album: vbc5qqf13o597
 tracks:
   - title: Loser
     links:

@@ -42,7 +42,7 @@ RELEASE_URL = re.compile(r"^/music/(%s)/$" % "|".join(map(re.escape, RELEASE_SLU
 # Sections with their own RSS feed. Jogger is Polish and has a separate feed;
 # the home feed must not contain it (60f8eb0).
 SERVICE_FEEDS = {"/music/spotify/": "open.spotify.com", "/music/apple/": "music.apple.com",
-                "/music/youtube/": "music.youtube.com", "/music/qobuz/": "www.qobuz.com",
+                "/music/youtube/": "music.youtube.com", "/music/qobuz/": "open.qobuz.com",
                 "/music/itunes/": "music.apple.com"}
 FEED_SECTIONS = ["/", "/blog/", "/jogger/", "/music/", "/music/engineering/", "/music/originals/"] + list(SERVICE_FEEDS)
 
@@ -668,7 +668,7 @@ class TestStructuredData(unittest.TestCase):
     def test_release_jsonld_declares_service_links_upc_and_isrc(self):
         """Loser's JSON-LD lists each service (sameAs + ListenAction) plus its UPC and ISRC."""
         rec = next(b for b in jsonld_blocks(SITE.pages["/music/loser/"]) if b.get("@type") == "MusicRecording")
-        hosts = ("open.spotify.com", "music.apple.com", "music.youtube.com", "www.qobuz.com",
+        hosts = ("open.spotify.com", "music.apple.com", "music.youtube.com", "open.qobuz.com",
                  "www.deezer.com", "tidal.com", "music.amazon.com", "gaiamarenghi.bandcamp.com")
         targets = [t["urlTemplate"] for t in rec["potentialAction"]["target"]]
         for host in hosts:
@@ -899,19 +899,50 @@ class TestUnreleasedAppleLink(unittest.TestCase):
                 self.assertRegex(raw, r'href="https://music\.apple\.com/[^"?]+"')
 
 
+class TestServiceIdsBuildUrls(unittest.TestCase):
+    """Qobuz, Tidal, Deezer and Amazon are stored as IDs (like Spotify and Apple) and the URLs are
+    built in music-service-urls.html; no release stores a full URL for them."""
+
+    def hrefs(self, slug):
+        return re.findall(r'href="(https://[^"]+)"', (SITE.root / "music" / slug / "index.html").read_text(encoding="utf-8"))
+
+    def test_no_release_stores_a_url_for_an_id_service(self):
+        for slug in RELEASE_SLUGS:
+            front = (REPO / "content/music" / slug / "index.md").read_text(encoding="utf-8").split("---")[1]
+            with self.subTest(release=slug):
+                self.assertNotRegex(front, r"(?m)^\s+(qobuz|deezer|tidal|amazon_music):")
+
+    def test_shes_a_rolling_stone_urls_come_from_ids(self):
+        links = self.hrefs("shes-a-rolling-stone")
+        for url in ("https://open.qobuz.com/album/z146riu429asu", "https://www.deezer.com/album/1141963961",
+                    "https://music.amazon.com/albums/B0HQYNJH9C"):
+            self.assertIn(url, links)
+
+    def test_tidal_track_id_makes_a_track_link(self):
+        self.assertIn("https://tidal.com/album/468267504/track/468267506", self.hrefs("talkative"))
+        self.assertIn("https://tidal.com/album/494755726", self.hrefs("ill-be-gone"))
+
+    def test_amazon_playlist_and_region_and_tag_are_normalised(self):
+        self.assertIn("https://music.amazon.com/playlists/PP0F52105B11034FA2B84C48F6E4D89CE3", self.hrefs("talkative"))
+        links = self.hrefs("ill-be-gone")
+        self.assertIn("https://music.amazon.com/albums/B0GKVL4J3B", links)
+        self.assertIn("https://www.deezer.com/album/908984192", links)
+        self.assertFalse([u for u in links if "amazon.it" in u or "deezer.com/it/" in u or "tag=" in u])
+
+
 class TestQobuzChip(unittest.TestCase):
     """Cards show a Qobuz logo chip, like the other services, for releases found on Qobuz."""
 
     def test_cards_of_qobuz_releases_link_to_qobuz_with_a_logo(self):
         slugs = [s for s in RELEASE_SLUGS
-                 if re.search(r"^  qobuz: ", (REPO / "content/music" / s / "index.md").read_text(encoding="utf-8"), re.M)]
+                 if re.search(r"^  qobuz_album: ", (REPO / "content/music" / s / "index.md").read_text(encoding="utf-8"), re.M)]
         self.assertTrue(slugs, "no release has a qobuz link")
         html = (SITE.root / "music/index.html").read_text(encoding="utf-8")
         for slug in slugs:
             with self.subTest(release=slug):
                 card = re.search(r'<article class="music-preview[^>]*>(?:(?!</article>).)*?href="/music/%s/"(?:(?!</article>).)*</article>' % re.escape(slug), html, re.S)
                 self.assertTrue(card, "no card on /music/")
-                chip = re.search(r'<a href="https://www\.qobuz\.com/[^"]+"[^>]*title="Listen to [^"]+ on Qobuz">\s*(?:<span class="service-aura"[^>]*>)?(?:<picture>.*?)?<img src="(/images/services/qobuz[^"]*)"', card.group(0), re.S)
+                chip = re.search(r'<a href="https://open\.qobuz\.com/album/[^"]+"[^>]*title="Listen to [^"]+ on Qobuz">\s*(?:<span class="service-aura"[^>]*>)?(?:<picture>.*?)?<img src="(/images/services/qobuz[^"]*)"', card.group(0), re.S)
                 self.assertTrue(chip, "no Qobuz logo chip in the card")
                 self.assertTrue(SITE.exists(chip.group(1)), chip.group(1))
 

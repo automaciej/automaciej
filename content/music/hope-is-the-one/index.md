@@ -43,8 +43,8 @@ links:
   apple_music_album: '1860299357'
   itunes_album: '1860299357'
   spotify_album: 0kNJwFya2kDH5NH65T2XVo
-  deezer: https://www.deezer.com/album/874567042
-  qobuz: https://www.qobuz.com/us-en/album/hope-is-the-one-zoe-hayter/pjb0e25ii7ejf
+  deezer_album: '874567042'
+  qobuz_album: pjb0e25ii7ejf
 tracks:
   - title: Hope Is The One
     links:

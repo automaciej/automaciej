@@ -21,10 +21,10 @@ links:
   youtube: YlDtj9GgfdY
   bandcamp_album: '1581590364'
   bandcamp_url: https://maciejblizinski.bandcamp.com/album/hidden-beach
-  deezer: https://www.deezer.com/us/album/993971821
-  tidal: https://tidal.com/album/528992638
-  amazon_music: https://music.amazon.com/albums/B0H3BVPK2Z
-  qobuz: https://www.qobuz.com/us-en/album/hidden-beach-maciej-blizinski/jmxgtuthz6fck
+  deezer_album: '993971821'
+  tidal_album: '528992638'
+  amazon_music_album: B0H3BVPK2Z
+  qobuz_album: jmxgtuthz6fck
 tracks:
   - title: Hidden Beach
     isrc: QT3F22655064

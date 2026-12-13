@@ -41,9 +41,9 @@ links:
   apple_music_album: '6832384249'
   itunes_album: '6832384249'
   apple_music_track: '6832384250'
-  deezer: https://www.deezer.com/album/1141963961
-  amazon_music: https://music.amazon.com/albums/B0HQYNJH9C
-  qobuz: https://www.qobuz.com/us-en/album/shes-a-rolling-stone-zoe-hayter/z146riu429asu
+  deezer_album: '1141963961'
+  amazon_music_album: B0HQYNJH9C
+  qobuz_album: z146riu429asu
 tracks:
   - title: She's A Rolling Stone
     links:

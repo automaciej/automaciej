@@ -46,11 +46,11 @@ links:
   spotify_album: 44L5V3qa6OlA4baxbaMycw
   apple_music_album: '1873524631'
   itunes_album: '1873524631'
-  amazon_music: https://music.amazon.it/albums/B0GKVL4J3B?tag=sp0f88-20
-  tidal: https://tidal.com/album/494755726
-  deezer: https://www.deezer.com/it/album/908984192
+  amazon_music_album: B0GKVL4J3B
+  tidal_album: '494755726'
+  deezer_album: '908984192'
   youtube: Sjhs2uMj0_E
-  qobuz: https://www.qobuz.com/us-en/album/ill-be-gone-gaia-marenghi/bwk4daz6j27t9
+  qobuz_album: bwk4daz6j27t9
 tracks:
   - title: I'll Be Gone
     links:

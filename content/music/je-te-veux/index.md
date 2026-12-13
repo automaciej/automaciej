@@ -41,7 +41,7 @@ links:
   apple_music_album: '1815245128'
   itunes_album: '1815245128'
   spotify_album: 3UgLSmHokrbDxLoJJqMc6F
-  qobuz: https://www.qobuz.com/us-en/album/je-te-veux-zoe-hayter/fqbmvntv6smub
+  qobuz_album: fqbmvntv6smub
 tracks:
   - title: Je te veux
     links:

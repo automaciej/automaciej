@@ -29,8 +29,8 @@ links:
   spotify_album: 3vP86jxDUiLT90B2oZmARw
   apple_music_album: '6824518503'
   itunes_album: '6824518503'
-  amazon_music: https://music.amazon.com/albums/B0HNKPL69V
-  deezer: https://www.deezer.com/album/1125327312
+  amazon_music_album: B0HNKPL69V
+  deezer_album: '1125327312'
   youtube: ylr_Ft6pLyA
 tracks:
   - title: Dunnes

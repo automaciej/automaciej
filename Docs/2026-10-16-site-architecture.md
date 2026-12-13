@@ -57,10 +57,14 @@ build. The old `/music/releases/index.xml` feed is gone; `/music/index.xml` repl
   wins when rendering, because it starts playing at once while the album page needs another click.
   The album is the fallback when there is no track ID.
 - `instagram` is a bare reel ID.
-- `bandcamp_url`, `soundcloud_url`, `streaming`, `deezer`, `tidal`,
-  `qobuz`, `amazon_music` and similar are full URLs. `qobuz` is the album page,
-  `https://www.qobuz.com/us-en/album/<slug>/<id>`, and feeds `/music/qobuz/` through
-  `music-service-urls.html`. Qobuz uses its favicon SVG as the logo.
+- Qobuz, Tidal, Deezer and Amazon are IDs too (2026-12-13), built in `music-service-urls.html`:
+  `qobuz_album` (e.g. `z146riu429asu`, linked as `open.qobuz.com/album/<id>`, which needs no slug),
+  `tidal_album` + optional `tidal_track` (quoted numbers), `deezer_album` (quoted number),
+  `amazon_music_album` (ASIN, linked on `music.amazon.com`; drop region and `?tag=`) and
+  `amazon_music_playlist` (`PP0F...`, only for a release Amazon exposes as a playlist). Region
+  prefixes in pasted URLs (`/us/`, `/it/`, `amazon.it`) are not stored. Only `bandcamp_url`,
+  `soundcloud_url` and `streaming` (the HyperFollow page) remain full URLs, because they are
+  artist-and-slug paths with no ID to build from. Tracks do not inherit these release-level IDs.
 - `itunes_album` / `itunes_track` are Apple IDs (quoted strings) for the iTunes Store, a service of
   its own: presence on Apple Music does not imply presence on iTunes, so set the key only for
   releases the store lists (check with `https://itunes.apple.com/lookup?id=<id>&country=us`, which
@@ -83,9 +87,8 @@ build. The old `/music/releases/index.xml` feed is gone; `/music/index.xml` repl
   with a browser User-Agent and read the `data-hyperfollow-store` anchors. Spotify
   `/album/<id>` -> `spotify_album`; Apple Music `/album/<slug>/<id>` -> `apple_music_album`
   (quoted string). The HyperFollow "iTunes" button is the same link; it sets `itunes_album`
-  too, the same ID; Tidal and Amazon -> full URLs
-  (`tidal`, `amazon_music`; write Amazon as `https://music.amazon.com/albums/<ASIN>`, not
-  the `gp/product` form); YouTube Music `watch?v=<id>` -> `youtube_music_track` (not
+  too, the same ID; Tidal `album/<id>` -> `tidal_album`; Amazon `/gp/product/<ASIN>` ->
+  `amazon_music_album: <ASIN>`; YouTube Music `watch?v=<id>` -> `youtube_music_track` (not
   `youtube`, which would add a YouTube link). Only services the page lists are set.
   Example: `content/music/loser/index.md`.
 

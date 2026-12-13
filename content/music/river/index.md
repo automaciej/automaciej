@@ -41,9 +41,9 @@ links:
   apple_music_album: '1895221644'
   itunes_album: '1895221644'
   apple_music_track: '6763224556'
-  deezer: https://www.deezer.com/us/album/967703361
-  amazon_music: https://music.amazon.com/albums/B0GY6KN3XM
-  qobuz: https://www.qobuz.com/us-en/album/river-gaia-marenghi-amp-maciej-blizinski/lxglrce3p1enh
+  deezer_album: '967703361'
+  amazon_music_album: B0GY6KN3XM
+  qobuz_album: lxglrce3p1enh
 tracks:
   - title: River
     links:

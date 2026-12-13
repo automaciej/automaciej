@@ -29,8 +29,8 @@ links:
   spotify_album: 3WzKUNJUq0S5EqVYA2XSyD
   apple_music_album: '6824549846'
   itunes_album: '6824549846'
-  amazon_music: https://music.amazon.com/albums/B0HNL34Z11
-  deezer: https://www.deezer.com/album/1125395652
+  amazon_music_album: B0HNL34Z11
+  deezer_album: '1125395652'
   youtube: iOG1vw_VtmY
 tracks:
   - title: Mała piosenka na wielki pośpiech

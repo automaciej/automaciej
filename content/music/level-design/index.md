@@ -36,10 +36,10 @@ links:
   spotify_album: 6xBUwNSSu8fogYJ5IdaQta
   apple_music_album: '6817244610'
   itunes_album: '6817244610'
-  deezer: https://www.deezer.com/album/1109005192
-  amazon_music: https://music.amazon.com/albums/B0HLD4RSRZ
-  qobuz: https://www.qobuz.com/us-en/album/level-design-8-bit-funk/oi2kwk6vy96yk
-  tidal: https://tidal.com/album/565167376
+  deezer_album: '1109005192'
+  amazon_music_album: B0HLD4RSRZ
+  qobuz_album: oi2kwk6vy96yk
+  tidal_album: '565167376'
 tracks:
 - title: Bob-omb Battlefield (from Mario 64)
   isrc: QT9XQ2689163

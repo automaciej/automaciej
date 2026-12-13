@@ -46,11 +46,12 @@ links:
   spotify_album: 2V23E5D05Jp8jFhYqN1Tex
   apple_music_album: '1848283681'
   itunes_album: '1848283681'
-  amazon_music: https://music.amazon.it/playlists/PP0F52105B11034FA2B84C48F6E4D89CE3
-  tidal: https://tidal.com/album/468267504/track/468267506
-  deezer: https://www.deezer.com/album/841514522
+  amazon_music_playlist: PP0F52105B11034FA2B84C48F6E4D89CE3
+  tidal_album: '468267504'
+  tidal_track: '468267506'
+  deezer_album: '841514522'
   youtube: qbb60Xtmllc
-  qobuz: https://www.qobuz.com/us-en/album/talkative-gaia-marenghi-amp-maciej-blizinski/rjhxgrv0dsleb
+  qobuz_album: rjhxgrv0dsleb
 tracks:
   - title: Talkative
     links:
