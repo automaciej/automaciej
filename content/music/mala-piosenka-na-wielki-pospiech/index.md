@@ -31,11 +31,11 @@ links:
   itunes_album: '6824549846'
   amazon_music_album: B0HNL34Z11
   deezer_album: '1125395652'
-  youtube: iOG1vw_VtmY
 tracks:
   - title: Mała piosenka na wielki pośpiech
     links:
       spotify_track: 5kpKJASvf3fN5F4GUi2LPS
+      youtube: iOG1vw_VtmY
 ---
 
 The Polish version of [Dunnes](/music/dunnes/), a single by Dorota Konchevska, released November 2026.

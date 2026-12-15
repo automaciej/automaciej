@@ -36,7 +36,6 @@ credits:
 upc: '5037300542171'
 isrc: UKW3Z2501739
 links:
-  bandcamp_track: '2840110792'
   bandcamp_url: https://zoehayter.bandcamp.com/track/je-te-veux
   apple_music_album: '1815245128'
   itunes_album: '1815245128'
@@ -46,6 +45,7 @@ tracks:
   - title: Je te veux
     links:
       spotify_track: 23630g6eBkq5VqJJYIaL00
+      bandcamp_track: '2840110792'
 ---
 
 This single highlights Zoe Hayter’s French heritage and her ability to blend intimate storytelling with a charming linguistic delivery. The track is enriched by a timeless jazzy violin melody and explores themes of desire and the appreciation of a fleeting moment.

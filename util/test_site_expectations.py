@@ -1132,8 +1132,10 @@ class TestServiceLinksEverywhere(unittest.TestCase):
         def quick(slug):
             page = (SITE.root / "music" / slug / "index.html").read_text(encoding="utf-8")
             return re.search(r'<div class="music-quick-links">(.*?)<button', page, re.S).group(1)
-        self.assertEqual(self.names_in(quick("hidden-beach"))[:3], ["Spotify", "YouTube", "YouTube Music"])
-        self.assertIn("https://www.youtube.com/watch?v=YlDtj9GgfdY", quick("hidden-beach"))
+        self.assertEqual(self.names_in(quick("river"))[:3], ["Spotify", "YouTube", "YouTube Music"])
+        self.assertIn("https://www.youtube.com/watch?v=Dd5hyESR2zE", quick("river"))
+        self.assertIn("https://www.youtube.com/watch?v=YlDtj9GgfdY", SITE.pages["/music/hidden-beach/"].refs)
+        self.assertIn("https://www.youtube.com/watch?v=BvqKqjoZG8c", quick("estate"))
         self.assertNotIn("YouTube", [n for n in self.names_in(quick("loser"))])
         self.assertIn("YouTube Music", self.names_in(quick("loser")))
         for slug, vid in (("dunnes", "ylr_Ft6pLyA"), ("mala-piosenka-na-wielki-pospiech", "iOG1vw_VtmY")):
@@ -1525,6 +1527,25 @@ class TestSingleSpotifyTrackLink(unittest.TestCase):
         self.assertIn("https://open.spotify.com/album/7EE7Bn9eiaXzKSmkJODc3d", many, "header should link to the album")
         self.assertIn("https://open.spotify.com/track/28M0QR8JUXcWeNv19n0Ano?autoplay_ok=1", many,
                       "each track of a multi-track release links to its own track")
+
+
+class TestTrackKeysLiveOnTheTrack(unittest.TestCase):
+    """Track is track, release is release (2026-12-15): `links` at release level holds only
+    release-level IDs and URLs. `youtube` and every `*_track` key (apple_music_track, itunes_track,
+    tidal_track, youtube_music_track, bandcamp_track, spotify_track) belong in `tracks[].links`;
+    a one-track release shows its track's links (release-level-links.html)."""
+
+    def test_no_track_keys_in_release_level_links(self):
+        bad = {}
+        for slug in RELEASE_SLUGS:
+            keys = re.findall(r"^  (youtube|\w+_track): ", front_matter(slug), re.M)
+            if keys:
+                bad[slug] = keys
+        self.assertEqual(bad, {}, "track-level keys belong under tracks[].links")
+
+    def test_video_only_release_keeps_its_video_links_from_the_track(self):
+        self.assertRegex(front_matter("estate"), r"(?m)^tracks:\n  - title: Estate\n    links:\n      youtube: ")
+        self.assertIn("https://www.youtube.com/watch?v=BvqKqjoZG8c", SITE.pages["/music/estate/"].refs)
 
 
 class TestSpotifyAutoplay(unittest.TestCase):

@@ -37,7 +37,6 @@ credits:
 upc: '199944440802'
 isrc: QT6FK2562750
 links:
-  bandcamp_track: '582427917'
   bandcamp_url: https://zoehayter.bandcamp.com/track/hope-is-the-one
   streaming: https://distrokid.com/hyperfollow/zoehayter/hope-is-the-one
   apple_music_album: '1860299357'
@@ -49,6 +48,7 @@ tracks:
   - title: Hope Is The One
     links:
       spotify_track: 4ZdqEHi4HS9DSqKSnjDSWJ
+      bandcamp_track: '582427917'
 ---
 
 Inspired by the Czech proverb "Naděje umírá poslední" (hope dies last), this single production functions as a heartfelt praise to hope. The song demonstrates a maturation into a rich, ensemble-driven aesthetic that utilizes the full range of Zoe Hayter's theatrical background.

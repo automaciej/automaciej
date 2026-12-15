@@ -31,11 +31,11 @@ links:
   itunes_album: '6824518503'
   amazon_music_album: B0HNKPL69V
   deezer_album: '1125327312'
-  youtube: ylr_Ft6pLyA
 tracks:
   - title: Dunnes
     links:
       spotify_track: 4x4fIk8s2tl0GhxTcWmmli
+      youtube: ylr_Ft6pLyA
 ---
 
 A single by Dorota Konchevska, "Dunnes", written by Dorota. Maciej played guitar and double bass,

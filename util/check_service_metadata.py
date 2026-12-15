@@ -149,6 +149,8 @@ def parse_front_matter(text):
         return None
     front = text.split("---", 2)[1]
     out = {"artist": [], "links": {}, "credits": []}
+    track_links = []  # one dict per entry of `tracks:`
+    in_track_links, links_indent = False, 0
     section = None
     for line in front.splitlines():
         if re.match(r"^\S", line) and not line.startswith("- "):
@@ -156,8 +158,22 @@ def parse_front_matter(text):
             section = m.group(1) if m else None
             if m and m.group(2) and section not in ("artist", "links", "credits"):
                 out[section] = m.group(2).strip("'\"")
+            in_track_links = False
             continue
-        if section == "artist":
+        if section == "tracks":
+            indent = len(line) - len(line.lstrip())
+            if re.match(r"^\s*- title:", line):
+                track_links.append({})
+                in_track_links = False
+            elif re.match(r"^\s+links:\s*$", line):
+                in_track_links, links_indent = True, indent
+            elif in_track_links and indent > links_indent and track_links:
+                m = re.match(r"^\s+(\w+):\s*(.*)$", line)
+                if m:
+                    track_links[-1][m.group(1)] = m.group(2).strip("'\"")
+            else:
+                in_track_links = False
+        elif section == "artist":
             m = re.match(r"^\s*-\s+(.*)$", line)
             if m:
                 out["artist"].append(m.group(1).strip("'\""))
@@ -173,6 +189,8 @@ def parse_front_matter(text):
             m = re.match(r"^  - (.*)$", line)
             if m and out["credits"]:
                 out["credits"][-1]["roles"].append(m.group(1).strip("'\""))
+    if len(track_links) == 1:  # like release-level-links.html: a one-track release shows its track's links
+        out["links"].update(track_links[0])
     return out
 
 

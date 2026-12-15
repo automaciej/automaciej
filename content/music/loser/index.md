@@ -40,9 +40,7 @@ links:
   spotify_album: 6tS0olBZitg9hXmh1FgR54
   apple_music_album: '6821245905'
   itunes_album: '6821245905'
-  youtube_music_track: g0R5xOcTpVU
   tidal_album: '568567582'
-  tidal_track: '568567583'
   amazon_music_album: B0HMJ9TW2J
   deezer_album: '1117753662'
   bandcamp_url: https://gaiamarenghi.bandcamp.com/track/loser
@@ -51,6 +49,8 @@ tracks:
   - title: Loser
     links:
       spotify_track: 3ZgRBSWgos7VCzQ7fywaTF
+      youtube_music_track: g0R5xOcTpVU
+      tidal_track: '568567583'
 ---
 
 A single by Gaia Marenghi and Maciej Bliziński, "Loser". Released October 2026.

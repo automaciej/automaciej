@@ -13,10 +13,8 @@
   {{- end -}}
 {{- end -}}
 {{- if not $imageURL -}}
-  {{- with .Params.links -}}
-    {{- with .youtube -}}
-      {{- $imageURL = printf "https://img.youtube.com/vi/%s/maxresdefault.jpg" . -}}
-    {{- end -}}
+  {{- with (partial "release-level-links.html" .).youtube -}}
+    {{- $imageURL = printf "https://img.youtube.com/vi/%s/maxresdefault.jpg" . -}}
   {{- end -}}
 {{- end -}}
 {{- /* Social tags never use a generic image; only the JSON-LD image falls back to the site one. */ -}}

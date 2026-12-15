@@ -38,7 +38,6 @@ upc: '821311459741'
 isrc: QZMEN2613703
 links:
   streaming: http://distrokid.com/hyperfollow/zoehayter/song-for-you-and-bob-2/
-  bandcamp_track: '2609221841'
   bandcamp_url: https://zoehayter.bandcamp.com/track/song-for-you-and-bob
   apple_music_album: '1883483126'
   itunes_album: '1883483126'
@@ -49,6 +48,7 @@ tracks:
   - title: Song For You And Bob
     links:
       spotify_track: 1R46yFT3ns6qHYJPP5hJec
+      bandcamp_track: '2609221841'
 ---
 
 An original composition by Zoe Hayter and Maciej Bliziński, featuring Rafał Szydłowski on electric violin and Riccardo Marenghi on drums. Released March 2026.

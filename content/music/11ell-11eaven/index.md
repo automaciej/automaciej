@@ -41,7 +41,6 @@ links:
   itunes_album: '6818366597'
   amazon_music_album: B0HLRMC5Z8
   deezer_album: '1111422622'
-  youtube: gFNeDd_2fEc
   youtube_music_album: OLAK5uy_lrxP3p1IWBFXhsi209qZTT9T9dQ9VfarA
   streaming: https://distrokid.com/hyperfollow/gaiamarenghixmaciejbliziski/11ell-11eaven
   qobuz_album: xwhg4gjlc762f
@@ -49,6 +48,7 @@ tracks:
   - title: 11ell 11eaven
     links:
       spotify_track: 49p9h7Bc0cSqM1D4jovgT8
+      youtube: gFNeDd_2fEc
 ---
 
 A single by Gaia Marenghi and Maciej Bliziński, "11ell 11eaven". Released November 2026.

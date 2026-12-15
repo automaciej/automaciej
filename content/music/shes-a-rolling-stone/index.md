@@ -36,11 +36,9 @@ upc: '700088802038'
 isrc: QTAEZ2671100
 links:
   streaming: https://distrokid.com/hyperfollow/zoehayter/shes-a-rolling-stone
-  youtube: MAamDLq6JEs
   spotify_album: 7D2Hme9Kb8mBbuLOhGTTFr
   apple_music_album: '6832384249'
   itunes_album: '6832384249'
-  apple_music_track: '6832384250'
   deezer_album: '1141963961'
   amazon_music_album: B0HQYNJH9C
   qobuz_album: z146riu429asu
@@ -48,6 +46,8 @@ tracks:
   - title: She's A Rolling Stone
     links:
       spotify_track: 38wgMrwdIgTMoG1ET3Mc01
+      youtube: MAamDLq6JEs
+      apple_music_track: '6832384250'
 ---
 
 Song of a wild-hearted woman who follows no map but her own. Collecting stories,

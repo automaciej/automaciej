@@ -18,7 +18,7 @@ links:
   spotify_album: 7EE7Bn9eiaXzKSmkJODc3d
   apple_music_album: '6777081885'
   itunes_album: '6777081885'
-  youtube: YlDtj9GgfdY
+  youtube_music_album: OLAK5uy_lL0-WSxMijALYsa1aC-tkIP6s3kLR_jsM
   bandcamp_album: '1581590364'
   bandcamp_url: https://maciejblizinski.bandcamp.com/album/hidden-beach
   deezer_album: '993971821'

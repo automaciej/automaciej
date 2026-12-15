@@ -32,7 +32,6 @@ upc: '821500789178'
 isrc: QZHN42689675
 links:
   streaming: https://distrokid.com/hyperfollow/johnmahon/little-bird-frost-is-all-over-cormac-murphys-jig
-  youtube: jGMsKzuJ2dE
   spotify_album: 5UUbiw07oHu22Quhp3r2hw
   apple_music_album: '1872746169'
   itunes_album: '1872746169'
@@ -42,6 +41,7 @@ tracks:
   - title: Little Bird, Frost Is All Over, Cormac Murphy's Jig
     links:
       spotify_track: 5l2vGEUs8fnBt6Fijqtdyj
+      youtube: jGMsKzuJ2dE
 ---
 
 An acoustic recording with John Mahon and Cormac Murphy.

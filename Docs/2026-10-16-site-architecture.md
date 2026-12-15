@@ -42,6 +42,15 @@ build. The old `/music/releases/index.xml` feed is gone; `/music/index.xml` repl
   `spotify_album`, `spotify_artist`, `apple_music_track`, `apple_music_album`
   (also valid per track under `tracks[].links`; a track with only
   `apple_music_track` takes the album ID from the release's `apple_music_album`).
+- **Track is track, release is release (2026-12-15).** Release-level `links` hold only IDs and URLs of
+  the release as a whole (`*_album`, `*_playlist`, `streaming`, `bandcamp_url`, `soundcloud_url`).
+  Everything about one recording lives in `tracks[].links`: `spotify_track`, `apple_music_track`,
+  `itunes_track`, `tidal_track`, `youtube_music_track`, `bandcamp_track` and `youtube` (a video is a
+  recording). A video-only release such as `estate` gets a one-entry `tracks:` list (`title` + `links`).
+  `release-level-links.html` merges the one track's links over the release's for a one-track release
+  (header, cards, JSON-LD, feeds, the YouTube thumbnail fallback); a multi-track release shows only
+  its album links at release level and each track links itself. A test enforces it. Any code that
+  reads a release's links directly must go through that partial, not `.Params.links`.
 - The Spotify **track** ID lives on the track, `tracks[].links.spotify_track`, never at release level
   (2026-11-20). `spotify_album` stays at release level. A single has a one-entry `tracks:` list
   (`title` + `links`). `release-level-links.html` decides what the release shows: with exactly one

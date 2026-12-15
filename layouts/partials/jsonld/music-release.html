@@ -35,7 +35,7 @@
   {{- with $p.Resources.GetMatch . }}{{ $image = (.Resize "1200x webp").Permalink }}{{ end -}}
 {{- end -}}
 {{- if not $image -}}
-  {{- with $p.Params.links }}{{ with .youtube }}{{ $image = printf "https://img.youtube.com/vi/%s/maxresdefault.jpg" . }}{{ end }}{{ end -}}
+  {{- with (partial "release-level-links.html" $p).youtube }}{{ $image = printf "https://img.youtube.com/vi/%s/maxresdefault.jpg" . }}{{ end -}}
 {{- end -}}
 {{- if and (not $image) $full -}}
   {{- with $site.Params.shareImage }}{{ $image = printf "%s%s" $site.BaseURL . }}{{ end -}}

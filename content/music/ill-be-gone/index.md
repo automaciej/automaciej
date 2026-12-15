@@ -41,7 +41,6 @@ upc: '859730308180'
 isrc: QT65X2673768
 links:
   streaming: https://snd.click/6nct
-  bandcamp_track: '258544418'
   bandcamp_url: https://gaiamarenghi.bandcamp.com/track/i-ll-be-gone
   spotify_album: 44L5V3qa6OlA4baxbaMycw
   apple_music_album: '1873524631'
@@ -49,12 +48,13 @@ links:
   amazon_music_album: B0GKVL4J3B
   tidal_album: '494755726'
   deezer_album: '908984192'
-  youtube: Sjhs2uMj0_E
   qobuz_album: bwk4daz6j27t9
 tracks:
   - title: I'll Be Gone
     links:
       spotify_track: 6iQI2uhOymg7Jr1gXKQXfe
+      bandcamp_track: '258544418'
+      youtube: Sjhs2uMj0_E
 ---
 
 An original song written and sung by Gaia Marenghi, produced and arranged by Maciej Bliziński, with Riccardo Marenghi on drums and Oleg Bezuglov on violin. Released February 2026.

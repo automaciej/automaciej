@@ -41,21 +41,21 @@ upc: '199747245598'
 isrc: QT3FH2588149
 links:
   streaming: https://ampl.ink/OvMZk
-  bandcamp_track: '1237125898'
   bandcamp_url: https://gaiamarenghi.bandcamp.com/track/talkative
   spotify_album: 2V23E5D05Jp8jFhYqN1Tex
   apple_music_album: '1848283681'
   itunes_album: '1848283681'
   amazon_music_playlist: PP0F52105B11034FA2B84C48F6E4D89CE3
   tidal_album: '468267504'
-  tidal_track: '468267506'
   deezer_album: '841514522'
-  youtube: qbb60Xtmllc
   qobuz_album: rjhxgrv0dsleb
 tracks:
   - title: Talkative
     links:
       spotify_track: 23TCf500cThNtfs5XybGKq
+      bandcamp_track: '1237125898'
+      tidal_track: '468267506'
+      youtube: qbb60Xtmllc
 ---
 
 An original song written and sung by Gaia Marenghi, produced and arranged by Maciej Bliziński, with Riccardo Marenghi on drums and Oleg Bezuglov on violin. Released November 2025.

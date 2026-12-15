@@ -25,8 +25,10 @@ credits:
   roles:
   - videography
 image: triste.jpg
-links:
-  youtube: t4omYtBjZwA
+tracks:
+  - title: Triste
+    links:
+      youtube: t4omYtBjZwA
 ---
 
 A recording of Antonio Carlos Jobim's "Triste" featuring Mayara Mitsuka on vocals, arranged and recorded by Maciej Bliziński in August 2022, with videography by Ivan Vučica.

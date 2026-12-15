@@ -40,7 +40,6 @@ credits:
 upc: '199330380774'
 isrc: QZNWZ2538149
 links:
-  bandcamp_track: '2667761784'
   bandcamp_url: https://emilyjane1999.bandcamp.com/track/run-for-me
   spotify_album: 480le08Xen4hWITGJcjCcz
   qobuz_album: qicqvneq6x8pa
@@ -50,6 +49,7 @@ tracks:
   - title: Run For Me
     links:
       spotify_track: 0RyNeO4QFVlKU6E2AJ3zuI
+      bandcamp_track: '2667761784'
 ---
 
 Single production for emily jane.

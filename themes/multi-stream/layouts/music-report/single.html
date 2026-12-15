@@ -166,7 +166,7 @@
               <ul class="report-releases-list">
                 {{- range (sort $releases "Params.release_date" "asc") -}}
                 {{- $url := "" -}}
-                {{- with .Params.links -}}
+                {{- with (partial "release-level-links.html" .) -}}
                   {{- if .streaming -}}{{- $url = .streaming -}}
                   {{- else if .bandcamp_url -}}{{- $url = .bandcamp_url -}}
                   {{- else if .youtube -}}{{- $url = printf "https://www.youtube.com/watch?v=%s" .youtube -}}

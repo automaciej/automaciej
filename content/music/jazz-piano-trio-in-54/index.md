@@ -23,8 +23,10 @@ credits:
   roles:
   - drums
 image: jazz-piano-trio-in-5-4.jpg
-links:
-  youtube: eL9UXUTQHD0
+tracks:
+  - title: Jazz Piano Trio in 5/4
+    links:
+      youtube: eL9UXUTQHD0
 ---
 
 Jazz piano trio performing in 5/4 time signature.
