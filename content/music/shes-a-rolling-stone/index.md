@@ -50,4 +50,7 @@ tracks:
       spotify_track: 38wgMrwdIgTMoG1ET3Mc01
 ---
 
-She's out in the rain again.
+Song of a wild-hearted woman who follows no map but her own. Collecting stories,
+singing, and dancing her way through life.
+
+Follow your star, light your own fire, and don't grow up too fast!
