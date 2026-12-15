@@ -31,6 +31,7 @@ links:
   itunes_album: '6824549846'
   amazon_music_album: B0HNL34Z11
   deezer_album: '1125395652'
+  qobuz_album: lx4hlloi7r51h
 tracks:
   - title: Mała piosenka na wielki pośpiech
     links:

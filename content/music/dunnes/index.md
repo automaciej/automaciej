@@ -31,6 +31,7 @@ links:
   itunes_album: '6824518503'
   amazon_music_album: B0HNKPL69V
   deezer_album: '1125327312'
+  qobuz_album: e03mc6p0h37wg
 tracks:
   - title: Dunnes
     links:
