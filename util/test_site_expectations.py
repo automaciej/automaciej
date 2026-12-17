@@ -1746,6 +1746,17 @@ class TestBioProfilePage(unittest.TestCase):
         self.assertTrue(person.get("name"))
         self.assertTrue(person.get("sameAs"), "Person has no sameAs profile links")
 
+    def test_person_same_as_links_music_identities(self):
+        """The Person on / and /bio/ links the databases and services that corroborate the artist."""
+        want = ["musicbrainz.org/artist/", "open.spotify.com/artist/", "music.apple.com/artist/",
+                "youtube.com/channel/"]
+        profile = [b for b in jsonld_blocks(SITE.pages["/bio/"]) if b.get("@type") == "ProfilePage"][0]
+        home = [b for b in jsonld_blocks(SITE.pages["/"]) if b.get("@type") == "Person"][0]
+        for label, person in (("/bio/", profile["mainEntity"]), ("/", home)):
+            for host in want:
+                self.assertTrue(any(host in u for u in person["sameAs"]),
+                                f"{label} Person.sameAs lacks {host}: {person['sameAs']}")
+
     def test_profilepage_only_on_bio(self):
         bad = [u for u, p in SITE.pages.items() if u != "/bio/" and "ProfilePage" in types_in(p)]
         self.assertEqual(bad, [])

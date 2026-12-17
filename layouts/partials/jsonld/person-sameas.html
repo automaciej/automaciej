@@ -1,0 +1,27 @@
+{{- /*
+    The profile URLs that identify the site owner as one entity: social accounts first, then the
+    music services and open music databases that other tools use to corroborate who an artist is.
+
+    Input:  any page (for .Site)
+    Output: slice of absolute URLs
+*/ -}}
+{{- $s := .Site.Params.social -}}
+{{- $m := .Site.Params.music -}}
+{{- $sameAs := slice -}}
+{{- with $s.instagramHandle }}{{ $sameAs = $sameAs | append (printf "https://instagram.com/%s" .) }}{{ end -}}
+{{- with $s.mastodonLink }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with $s.githubName }}{{ $sameAs = $sameAs | append (printf "https://github.com/%s" .) }}{{ end -}}
+{{- with $s.twitterHandle }}{{ $sameAs = $sameAs | append (printf "https://twitter.com/%s" .) }}{{ end -}}
+{{- with $s.linkedIn }}{{ $sameAs = $sameAs | append (printf "https://linkedin.com/in/%s" .) }}{{ end -}}
+{{- with $s.bluesky }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- with $s.facebookUrlPath }}{{ $sameAs = $sameAs | append (printf "https://facebook.com/%s" .) }}{{ end -}}
+{{- with $s.tiktokName }}{{ $sameAs = $sameAs | append (printf "https://tiktok.com/@%s" .) }}{{ end -}}
+{{- with $m.soundcloud }}{{ $sameAs = $sameAs | append (printf "https://soundcloud.com/%s" .) }}{{ end -}}
+{{- with $m.musicbrainzArtistId }}{{ $sameAs = $sameAs | append (printf "https://musicbrainz.org/artist/%s" .) }}{{ end -}}
+{{- with $m.spotifyArtistId }}{{ $sameAs = $sameAs | append (printf "https://open.spotify.com/artist/%s" .) }}{{ end -}}
+{{- with $m.appleMusicArtistId }}{{ $sameAs = $sameAs | append (printf "https://music.apple.com/artist/%s" .) }}{{ end -}}
+{{- with $m.youtubeChannelId }}{{ $sameAs = $sameAs | append (printf "https://www.youtube.com/channel/%s" .) }}{{ end -}}
+{{- with $m.deezerArtistId }}{{ $sameAs = $sameAs | append (printf "https://www.deezer.com/us/artist/%s" .) }}{{ end -}}
+{{- with $m.amazonMusicArtistId }}{{ $sameAs = $sameAs | append (printf "https://music.amazon.com/artists/%s" .) }}{{ end -}}
+{{- with $m.qobuzArtistUrl }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+{{- return $sameAs -}}

@@ -1,14 +1,4 @@
-{{- $s := .Site.Params.social -}}
-{{- $sameAs := slice -}}
-{{- with $s.instagramHandle }}{{ $sameAs = $sameAs | append (printf "https://instagram.com/%s" .) }}{{ end -}}
-{{- with $s.mastodonLink }}{{ $sameAs = $sameAs | append . }}{{ end -}}
-{{- with $s.githubName }}{{ $sameAs = $sameAs | append (printf "https://github.com/%s" .) }}{{ end -}}
-{{- with $s.twitterHandle }}{{ $sameAs = $sameAs | append (printf "https://twitter.com/%s" .) }}{{ end -}}
-{{- with $s.linkedIn }}{{ $sameAs = $sameAs | append (printf "https://linkedin.com/in/%s" .) }}{{ end -}}
-{{- with $.Site.Params.music.soundcloud }}{{ $sameAs = $sameAs | append (printf "https://soundcloud.com/%s" .) }}{{ end -}}
-{{- with $s.bluesky }}{{ $sameAs = $sameAs | append . }}{{ end -}}
-{{- with $s.facebookUrlPath }}{{ $sameAs = $sameAs | append (printf "https://facebook.com/%s" .) }}{{ end -}}
-{{- with $s.tiktokName }}{{ $sameAs = $sameAs | append (printf "https://tiktok.com/@%s" .) }}{{ end -}}
+{{- $sameAs := partial "jsonld/person-sameas.html" . -}}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
