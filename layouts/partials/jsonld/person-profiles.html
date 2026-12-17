@@ -1,0 +1,12 @@
+{{- /*
+    The profile URLs recorded for a collaborator: data/people_presskit.toml (generated from the
+    presskit by util/sync_people.py) plus data/people.toml (written by hand).
+
+    Input:  dict with page (any page) and name
+    Output: slice of URLs; empty when the person has no entry (callers must leave sameAs out then)
+*/ -}}
+{{- $key := .name | anchorize -}}
+{{- $urls := slice -}}
+{{- with index hugo.Data.people_presskit $key }}{{ $urls = $urls | append .sameAs }}{{ end -}}
+{{- with index hugo.Data.people $key }}{{ $urls = $urls | append .sameAs }}{{ end -}}
+{{- return ($urls | uniq) -}}

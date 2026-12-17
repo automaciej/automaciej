@@ -21,7 +21,10 @@
   "foundingDate": {{ printf "%d" . | jsonify | safeJS }}{{ end }}
   {{- with $proj.end_year }},
   "dissolutionDate": {{ printf "%d" . | jsonify | safeJS }}{{ end }}
-  {{- with $proj.url }},
+  {{- $sameAs := slice -}}
+  {{- with $proj.url }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+  {{- $sameAs = $sameAs | append (partial "jsonld/person-profiles.html" (dict "page" $ "name" .Title)) | uniq -}}
+  {{- with $sameAs }},
   "sameAs": {{ . | jsonify | safeJS }}{{ end }}
   {{- with $proj.with }},
   "member": [

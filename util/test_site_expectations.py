@@ -1675,6 +1675,38 @@ class TestMusicReleaseJsonLd(unittest.TestCase):
         self.assertIn(BASE_URL + "/music/loser/#release", refs)
         self.assertTrue(any(m.get("@id") == BASE_URL + "/person/#gaia-marenghi" for m in group.get("member", [])), group.get("member"))
 
+    def test_collaborators_with_profiles_get_same_as_and_others_do_not(self):
+        """data/people*.toml feed Person.sameAs on the credits page; unlisted people get none."""
+        lists = [b for b in jsonld_blocks(SITE.pages["/music/credits/"])
+                 if b.get("@type") == "ItemList" and b.get("name") == "People credited on releases"]
+        people = {e["item"]["name"]: e["item"] for e in lists[0]["itemListElement"]}
+        self.assertIn("https://linktr.ee/gaiamarenghi", people["Gaia Marenghi"].get("sameAs", []))
+        self.assertIn("https://zoehayter.com", people["Zoe Hayter"].get("sameAs", []))
+        self.assertNotIn("sameAs", people["Paolo Cignatta"])
+        # From the presskit (people_presskit.toml, generated) and from the hand-written people.toml.
+        self.assertIn("https://www.instagram.com/gaiamarenghi", people["Gaia Marenghi"]["sameAs"])
+        self.assertIn("https://www.tiktok.com/@zoe_hayter", people["Zoe Hayter"]["sameAs"])
+        self.assertIn("https://www.iamdorota.com", people["Dorota Konchevska"]["sameAs"])
+
+    def test_generated_people_file_matches_the_presskit(self):
+        """data/people_presskit.toml is generated; fail when the presskit data has moved on."""
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        try:
+            import sync_people
+        except ImportError:
+            self.skipTest("no TOML reader (needs Python 3.11+ or the toml package)")
+        finally:
+            sys.path.pop(0)
+        if not sync_people.DEFAULT_SOURCE.is_dir():
+            self.skipTest("presskit data not checked out")
+        self.assertEqual(sync_people.OUTPUT.read_text(encoding="utf-8"), sync_people.render(sync_people.DEFAULT_SOURCE),
+                         "run util/sync_people.py")
+
+    def test_project_group_same_as_is_a_list_without_duplicates(self):
+        for slug, url in (("gaia_marenghi", "https://linktr.ee/gaiamarenghi"), ("zoe_hayter", "https://zoehayter.com")):
+            group = next(b for b in jsonld_blocks(SITE.pages[f"/music/projects/{slug}/"]) if b.get("@type") == "MusicGroup")
+            self.assertEqual(group["sameAs"].count(url), 1, group["sameAs"])
+
     def test_owner_links_to_the_releases_he_produced(self):
         person = next(b for b in jsonld_blocks(SITE.pages["/"]) if b.get("@type") == "Person")
         produced = [r["@id"] for r in person["@reverse"]["producer"]]

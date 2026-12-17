@@ -5,3 +5,4 @@ private.cfg.sh
 .hugo_build.lock
 .DS_Store
 .cache/
+__pycache__/
