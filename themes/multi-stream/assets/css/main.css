@@ -678,9 +678,9 @@ h1, h2, h3, h4, h5, h6 {
     display: block;
 }
 
-/* The role label on a card ("Original" / "Production" / "Engineering"): a coloured strip on the
+/* The role label on a card ("Artist" / "Production" / "Engineering"): a coloured strip on the
    card's edge. Hidden by default; phones put it, rotated, at the right edge and wider screens
-   at the bottom of the stacked card (music grids and homepage), in the blocks below. Original is
+   at the bottom of the stacked card (music grids and homepage), in the blocks below. Artist is
    solid, the other two share one tint. */
 
 .music-preview-role {
@@ -693,7 +693,7 @@ h1, h2, h3, h4, h5, h6 {
     background: var(--tint-accent);
 }
 
-.music-preview-role-original {
+.music-preview-role-artist {
     color: var(--on-accent);
     background: var(--accent);
 }

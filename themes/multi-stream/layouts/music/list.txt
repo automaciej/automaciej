@@ -1,0 +1,36 @@
+{{- /*
+    /music/index.txt: every release as Markdown in a plain-text response, to copy and paste into
+    an application, a CV or a message. Grouped by primary role (engineering, production,
+    artist; see release-primary-role.html), oldest first inside each group. One bullet per
+    release; its sub-bullets hold only what the release has (Maciej's roles).
+*/ -}}
+{{- $name := site.Params.authorName -}}
+{{- $groups := slice
+    (dict "role" "engineering" "title" "Engineering" "about" "Recording and mixing other artists' music.")
+    (dict "role" "production" "title" "Production" "about" "Other artists' releases I helped make: arranging, playing, producing, recording, mixing.")
+    (dict "role" "artist" "title" "Artist" "about" "My own releases, and music I wrote or arranged for others.") -}}
+# Releases by {{ $name }}
+
+{{ len (partial "release-pages.html" .) }} releases in three groups, oldest first within each group. Each links to its page on {{ site.BaseURL }}.
+{{ range $groups }}
+{{- $releases := sort (partial "release-role-pages.html" (dict "page" $ "role" .role)) "Params.release_date" "asc" }}
+
+## {{ .title }} ({{ len $releases }})
+
+{{ .about }}
+{{ range $releases }}
+{{- $kind := slice -}}
+{{- if .Params.single }}{{ $kind = $kind | append "single" }}{{ end -}}
+{{- if gt (len (.Params.tracks | default slice)) 1 }}{{ $kind = $kind | append (printf "%d tracks" (len .Params.tracks)) }}{{ end -}}
+{{- with .Params.composition_origin }}{{ $kind = $kind | append . }}{{ end -}}
+{{- range .Params.genres }}{{ $kind = $kind | append (lower .) }}{{ end -}}
+{{- $roles := slice -}}
+{{- range .Params.credits }}{{ if eq .name $name }}{{ $roles = .roles }}{{ end }}{{ end }}
+- **{{ .Title }}**{{ with .Params.artist }}, {{ partial "join-names.html" . }}{{ end }}, {{ .Date.Format "2006-01" }}
+{{- with $kind }} ({{ delimit . ", " }}){{ end }}
+{{- with $roles }}
+  - {{ $name }}: {{ delimit . ", " }}
+{{- end }}
+  - Page: {{ .Permalink }}
+{{- end }}
+{{- end }}

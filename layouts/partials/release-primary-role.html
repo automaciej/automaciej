@@ -1,20 +1,31 @@
 {{- /*
-    The role Maciej mainly had on a release: "original" (he wrote or co-wrote the music),
-    "production" or "engineering". Resolved in this order:
-      1. front matter `primary_role`, when set (the only way to say "engineering": mixing and
-         recording credits appear on productions too, so credits cannot tell them apart);
-      2. "original" when his own credits (release or track level) include a writing role;
+    The role Maciej mainly had on a release, one of:
+      "engineering"  mainly recorded or mixed it (only ever set by hand);
+      "production"   someone else's release he helped make (the default);
+      "artist"       he is as close to the artist as a credit gets: his name is in `artist`, or
+                     his own credits (release or track level) include music, lyrics, composer
+                     or songwriter, or arranger on a cover or a standard.
+    Resolved in this order:
+      1. front matter `primary_role`, when set. It is the only way to say "engineering" (mixing
+         and recording credits appear on productions too);
+      2. "artist" when his name is in `artist`, or by his credits, as above;
       3. otherwise "production".
+    Whether the music is an original, a cover or a standard is a separate question
+    (`composition_origin`); it matters here only for the arranger rule.
     Usage: {{ partial "release-primary-role.html" $release }}
 */ -}}
 {{- $role := .Params.primary_role -}}
+{{- if and (not $role) (in (.Params.artist | default slice) site.Params.authorName) -}}
+    {{- $role = "artist" -}}
+{{- end -}}
 {{- if not $role -}}
     {{- $writing := slice "songwriter" "composer" "music" "lyrics" -}}
+    {{- if in (slice "cover" "standard") .Params.composition_origin }}{{ $writing = $writing | append "arranger" }}{{ end -}}
     {{- $entries := slice -}}
     {{- range .Params.credits }}{{ $entries = $entries | append (slice .) }}{{ end -}}
     {{- range .Params.tracks }}{{ range .credits }}{{ $entries = $entries | append (slice .) }}{{ end }}{{ end -}}
     {{- range $entries }}
-        {{- if and (eq .name site.Params.authorName) (intersect .roles $writing) }}{{ $role = "original" }}{{ end }}
+        {{- if and (eq .name site.Params.authorName) (intersect .roles $writing) }}{{ $role = "artist" }}{{ end }}
     {{- end }}
 {{- end -}}
 {{- return ($role | default "production") -}}

@@ -35,6 +35,29 @@ and `/music/` aliases `/music/releases`. New releases must not get an old-style 
 the frozen list is `LEGACY_RELEASE_SLUGS` in the tests, so a copied alias fails the
 build. The old `/music/releases/index.xml` feed is gone; `/music/index.xml` replaces it.
 
+### Release page: one button, no second set of listen links
+
+Every service icon above the title is a listen link, so nothing below repeats them. A release with a
+`links.streaming` (HyperFollow) link gets one `.release-button` in the header, after the date: "Listen now",
+or "Pre-save" while the article has `.is-unreleased` (set by `unreleased.js`; without JS it reads
+"Listen now"). It replaces the old `presave-button`. (Since then the button is rendered only before the
+release date, or after it for a release with no service icons; see `partials/release-links.html` and
+the "Release `links` front matter" section below.) The block below the description
+(`partials/music-playback.html`) holds only tracks: an album (`single: false`) gets a plain numbered list
+(`music-playback-album.html`); any other release with tracks keeps per-track credits and links
+(`music-playback-tracks.html`).
+
+### Plain-text release list
+
+`/music/index.txt` is the same release list as `/music/`, as copy-pastable Markdown served as
+plain text: grouped by primary role (Engineering, Production, Artist; see
+`Docs/2026-12-17-primary-role.md`), oldest first inside each group, one bullet per release with its
+artist, month, kind, Maciej's own credited roles and the page URL (no streaming links). It is the `Plain` output format
+(`config.toml`), enabled in `content/music/_index.md` and rendered by
+`themes/multi-stream/layouts/music/list.txt`. The older `/music/report/` ("Artistic Activity
+Report": projects, performances, per-country totals, for documenting activity in Ireland) still
+exists but is `draft: true`, so it is not built.
+
 ### Release `links` front matter
 
 - `links.youtube` is a **bare video ID**, not a URL, at album and per-track level.

@@ -44,7 +44,7 @@ RELEASE_URL = re.compile(r"^/music/(%s)/$" % "|".join(map(re.escape, RELEASE_SLU
 SERVICE_FEEDS = {"/music/spotify/": "open.spotify.com", "/music/apple/": "music.apple.com",
                 "/music/youtube/": "music.youtube.com", "/music/qobuz/": "open.qobuz.com",
                 "/music/itunes/": "music.apple.com"}
-FEED_SECTIONS = ["/", "/blog/", "/jogger/", "/music/", "/music/engineering/", "/music/originals/"] + list(SERVICE_FEEDS)
+FEED_SECTIONS = ["/", "/blog/", "/jogger/", "/music/", "/music/engineering/", "/music/artist/"] + list(SERVICE_FEEDS)
 
 
 class PageParser(HTMLParser):
@@ -315,11 +315,30 @@ class TestSocialTags(unittest.TestCase):
                 self.assertRegex(SITE.pages[url].title, r"on (Spotify|Apple Music|YouTube Music|Qobuz)")
 
 
+class TestReleaseTextList(unittest.TestCase):
+    """/music/index.txt: every release as Markdown in plain text, by role then oldest first (2026-12-17)."""
+
+    def test_lists_every_release_oldest_first(self):
+        text = (SITE.root / "music/index.txt").read_text(encoding="utf-8")
+        urls = re.findall(r"^  - Page: https://blizin\.ski(/music/[^/]+/)$", text, re.M)
+        self.assertEqual(sorted(urls), sorted("/music/%s/" % s for s in RELEASE_SLUGS))
+        groups = re.findall(r"^## ([\w ]+) \(\d+\)$", text, re.M)
+        self.assertEqual(groups, ["Engineering", "Production", "Artist"])
+        self.assertNotIn("Listen:", text)
+        for block in re.split(r"^## ", text, flags=re.M)[1:]:
+            months = re.findall(r"^- \*\*.*, (\d{4}-\d{2})(?: \(|$)", block, re.M)
+            self.assertEqual(months, sorted(months), block[:20])
+
+    def test_has_no_template_leftovers(self):
+        text = (SITE.root / "music/index.txt").read_text(encoding="utf-8")
+        self.assertNotRegex(text, r"<no value>|\{\{|<[a-z]+[ >]")
+
+
 class TestMusicSocialTags(unittest.TestCase):
     """Social tags in /music (2026-10-15 audit, Docs/social-jsonld-audit.md)."""
 
     SECTION_PAGES = ["/music/", "/music/projects/",
-                     "/music/performances/", "/music/credits/", "/music/engineering/", "/music/originals/"]
+                     "/music/performances/", "/music/credits/", "/music/engineering/", "/music/artist/"]
 
     def test_only_the_homepage_may_use_a_non_specific_image(self):
         """Release pages without a cover must not fall back to the site share image."""
@@ -1333,9 +1352,12 @@ class TestPrimaryRole(unittest.TestCase):
     They stay in the main /music/ list and feed, get an "Engineering" card footer, and
     are also listed on /music/engineering/ with its own feed."""
 
-    ORIGINALS = ["talkative", "ill-be-gone", "11ell-11eaven", "loser", "ocean", "burza",
-                 "hope-is-the-one", "song-for-you-and-bob", "hidden-beach",
-                 "shes-a-rolling-stone"]
+    # Artist: his name is in `artist` (talkative ... runnin), or his credits include music/lyrics/
+    # composer/songwriter, or arranger on a cover or standard (the Zoe Hayter songs, triste, estate,
+    # and Funksters' burza and ocean by composer).
+    ARTIST = ["talkative", "ill-be-gone", "11ell-11eaven", "loser", "ocean", "burza",
+              "hidden-beach", "butterfly", "river", "runnin",
+              "hope-is-the-one", "song-for-you-and-bob", "shes-a-rolling-stone", "triste", "estate"]
     ENGINEERING = ["libera", "tentativa", "little-bird-frost-is-all-over-cormac-murphys-jig",
                    "run-for-me", "to-promenade", "level-design", "ourselves"]
 
@@ -1347,14 +1369,21 @@ class TestPrimaryRole(unittest.TestCase):
         self.assertIn('<h1 class="visually-hidden">Music</h1>', html)
         self.assertNotIn("section-header", html)
 
-    def test_originals_page_and_feed_list_exactly_the_originals(self):
-        """Originals are computed from Maciej's writing credits."""
-        html = self.read("music/originals/index.html")
+    def test_artist_page_and_feed_list_exactly_the_artist_releases(self):
+        html = self.read("music/artist/index.html")
         linked = set(re.findall(r'class="stretched-link" href="/music/([^/"]+)/"', html))
-        self.assertEqual(linked, set(self.ORIGINALS))
-        root = ET.parse(SITE.root / "music/originals/index.xml").getroot()
+        self.assertEqual(linked, set(self.ARTIST))
+        root = ET.parse(SITE.root / "music/artist/index.xml").getroot()
         links = {i.findtext("link") for i in root.find("channel").findall("item")}
-        self.assertEqual(links, {f"{BASE_URL}/music/{s}/" for s in self.ORIGINALS})
+        self.assertEqual(links, {f"{BASE_URL}/music/{s}/" for s in self.ARTIST})
+
+    def test_old_originals_url_redirects_to_artist(self):
+        self.assertEqual(SITE.aliases.get("/music/originals/"), f"0; url={BASE_URL}/music/artist/")
+
+    def test_card_strips_say_artist_production_or_engineering(self):
+        html = self.read("music/index.html")
+        labels = set(re.findall(r'class="music-preview-role music-preview-role-[a-z-]+">([^<]+)<', html))
+        self.assertEqual(labels, {"Artist", "Production", "Engineering"})
 
     def test_engineering_page_lists_exactly_the_engineering_releases(self):
         html = self.read("music/engineering/index.html")
@@ -1378,7 +1407,7 @@ class TestPrimaryRole(unittest.TestCase):
     def test_card_footer_names_the_role(self):
         html = self.read("music/index.html")
         self.assertEqual(html.count("music-preview-role-engineering"), len(self.ENGINEERING))
-        self.assertEqual(html.count("music-preview-role-original"), len(self.ORIGINALS))
+        self.assertEqual(html.count("music-preview-role-artist"), len(self.ARTIST))
         self.assertIn("music-preview-role-production", html)
 
     def test_album_page_lists_tracks_plainly_without_per_track_links(self):
